@@ -1,0 +1,42 @@
+spring:
+  application:
+    name: monitoring-agent
+  main:
+    web-application-type: none
+    banner-mode: off
+  task:
+    scheduling:
+      pool:
+        size: 2
+      thread-name-prefix: agent-
+
+agent:
+  install:
+    config-file: config/agent.enc
+    state-file: data/state.enc
+    master-key-file: config/master.key
+    auto-start-enabled: true
+    auto-start-command: ""
+  connectivity:
+    interval-ms: 5000
+    connect-timeout-ms: 800
+    read-timeout-ms: 1000
+    targets:
+      - "1.1.1.1:443"
+      - "8.8.8.8:53"
+      - "example.com:80"
+  heartbeat:
+    interval-ms: 60000
+  screenshots:
+    windows-dir: "C:\\Program Files\\screenshot"
+    linux-dir: "/var/lib/agent/screenshots"
+    jpeg-quality: 0.75
+    capture-on-incident: true
+    lock-enabled: true
+  logs:
+    event-log: "data/events.log.enc"
+    console-enabled: true
+  remote:
+    url: ""
+    ws-url: ""
+    jwt-token: ""
